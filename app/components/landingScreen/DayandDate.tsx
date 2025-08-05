@@ -3,6 +3,9 @@ import { useEffect, useState } from 'react';
 import { Button } from 'react-aria-components';
 import { ShareIcon } from '../../constants/svgApplications';
 import { getCookie } from '../../../lib/utils/cookiemgmt';
+import { useSelector } from 'react-redux';
+import { RootState } from '../../../lib/Store/store';
+import { useRouter } from 'next/navigation';
 
 const formatDate = (date: Date) => {
     const options: Intl.DateTimeFormatOptions = {
@@ -28,6 +31,9 @@ const getGreeting = () => {
 const DateandTime = () => {
     const [formattedDate, setFormattedDate] = useState('');
     const [greeting, setGreeting] = useState('');
+    const isDarkMode = useSelector((state: RootState) => state.main.useDarkMode);
+    const loginId = getCookie("loginId")
+    const router = useRouter()
 
     useEffect(() => {
         const currentDate = new Date();
@@ -45,18 +51,15 @@ const DateandTime = () => {
     }
 
     return (
-        <div className='flex justify-between mx-5'>
-            <div className='flex flex-col'>
-                <h1 className='text-lg font-bold'>{greeting},{getCookie("loginId")}!</h1>
-                <p className='text-xs'>{formattedDate}</p>
+        <div className='flex items-center justify-between pt-[0.87vw]'>
+            <div className='flex flex-col gap-1 pl-[1.46vw]'>
+                <h1 className='text-[1.25vw] font-semibold leading-[2.22vh]'>{greeting},{loginId.charAt(0).toUpperCase() + loginId.slice(1)}!</h1>
+                <p className='text-[0.72vw] leading-[2.22vh] text-black/50 dark:text-white/50'>{formattedDate}</p>
             </div>
-            <div className='flex gap-2 self-end'>
-                <Button className="flex items-center gap-2 px-2 h-7 bg-[#0736C4]/15 text-[#0736C4] font-semibold rounded-3xl text-[10px]">Tenant Setup<ShareIcon /></Button>
-                <Button className="flex items-center gap-2 px-2 h-7 bg-[#0736C4]/15 text-[#0736C4] font-semibold rounded-3xl text-[10px]">App Setup<ShareIcon /></Button>
-                <Button className="flex items-center gap-2 px-2 h-7 bg-[#0736C4]/15 text-[#0736C4] font-semibold rounded-3xl text-[10px]">Build<ShareIcon /></Button>
-                <Button className="flex items-center gap-2 px-2 h-7 bg-[#0736C4]/15 text-[#0736C4] font-semibold rounded-3xl text-[10px]">Bank Master<ShareIcon /></Button>
-                <Button className="flex items-center gap-2 px-2 h-7 bg-[#0736C4]/15 text-[#0736C4] font-semibold rounded-3xl text-[10px]">Form<ShareIcon /></Button>
-                <Button className="flex items-center gap-2 px-2 h-7 bg-[#0736C4]/15 text-[#0736C4] font-semibold rounded-3xl text-[10px]">Connector Setup<ShareIcon /></Button>
+            <div className='flex gap-[0.29vw] self-end'>
+                <Button className="flex outline-none items-center gap-[0.58vw] px-[0.58vw] h-[2.04vw] bg-[#0736C4]/15 text-[#0736C4] dark:text-[#3063FF] font-medium rounded-3xl text-[0.72vw] leading-[2.22vh]">Tenant Setup<ShareIcon fill={isDarkMode ? "#3063FF" : "#0736C4"} /></Button>
+                <Button className="flex outline-none items-center gap-[0.58vw] px-[0.58vw] h-[2.04vw] bg-[#0736C4]/15 text-[#0736C4] dark:text-[#3063FF] font-medium rounded-3xl text-[0.72vw] leading-[2.22vh]">App Setup<ShareIcon fill={isDarkMode ? "#3063FF" : "#0736C4"} /></Button>
+                <Button onPress={() => router.push('/')} className="flex outline-none items-center gap-[0.58vw] px-[0.58vw] h-[2.04vw] bg-[#0736C4]/15 text-[#0736C4] dark:text-[#3063FF] font-medium rounded-3xl text-[0.72vw] leading-[2.22vh]">Build<ShareIcon fill={isDarkMode ? "#3063FF" : "#0736C4"} /></Button>
             </div>
         </div>
     );

@@ -16,28 +16,23 @@ import {
   TableHeader,
 } from "react-aria-components";
 import { FaArrowDown } from "react-icons/fa";
-import { CiSaveUp1 } from "react-icons/ci";
-import { Tabs, TabList, Tab } from "react-aria-components";
 import { Checkbox } from "react-aria-components";
 import { BiLeftArrowAlt } from "react-icons/bi";
 import { BiRightArrowAlt } from "react-icons/bi";
 
 import {
+  Checked,
   DeleteIcon,
   EditIcon,
-  FilterIcon,
-  ImportIcon,
-  PlusIcon,
   TickSign,
+  UnChecked,
   UnTickSign,
-} from "../../constants/svgApplications"
+} from "../../constants/svgApplications";
 
 import { twMerge } from "tailwind-merge";
-import TorusButton from "./torusButton";
-import TorusDialog from "../torusdialogmodal";
-import TorusSearch from "./torusSearch";
-import TorusDropDown from "./torusDropdown";
+import TorusDialog from "./torusdialogmodal";
 import TorusInput from "./torusInput";
+import TorusButton from "./torusButton";
 
 const defaultClassName = {
   table: "",
@@ -70,7 +65,7 @@ export function TorusColumn(props: any) {
                   className="sort-indicator opacity-0 group-hover:opacity-100 transition-opacity"
                 >
                   <FaArrowDown
-                    size={15}
+                    size={12}
                     color="#667085"
                     className={` transition-rotate ease-in-out duration-100 ${sortDirection === "ascending" ? "rotate-180" : ""
                       }`}
@@ -94,7 +89,7 @@ export function TorusTableHeader({
   const { selectionBehavior, selectionMode, isSkeleton } =
     useContext(TableDataContext);
   return (
-    <TableHeader aria-label="Table Header" className="w-full sticky top-0">
+    <TableHeader aria-label="Table Header" className={twMerge("w-full sticky top-0", className)}>
       {/* Add extra columns for drag and drop and selection. */}
       {/* {allowsDragging && <Column />} */}
       {selectionBehavior === "toggle" && (
@@ -102,7 +97,7 @@ export function TorusTableHeader({
           aria-label="Column"
           className={twMerge(
             `text-xs w-[${100 / columns.length + 1
-            }%] font-medium px-2 py-[0.8rem] focus:outline-none focus:border-none`,
+            }%] font-medium px-[0.58vw] py-[0.8rem] focus:outline-none focus:border-none`,
             className
           )}
         >
@@ -150,15 +145,21 @@ export function TorusRow({
 
   const handleRowAction = (item: any) => {
     if (otherProps?.onAction) {
-      otherProps?.onAction(item)
+      otherProps?.onAction(item);
     } else {
-      console.log("Action not found")
+      console.log("Action not found");
     }
-  }
+  };
 
   return (
     <>
-      <Row aria-label="Row" {...otherProps} key={id} className={className} onAction={() => handleRowAction(otherProps?.item)}>
+      <Row
+        aria-label="Row"
+        {...otherProps}
+        key={id}
+        className={className}
+        onAction={() => handleRowAction(otherProps?.item)}
+      >
         {/* {allowsDragging && (
             <Cell className={"min-h-4"}>
               <Button slot="drag">≡</Button>
@@ -193,24 +194,26 @@ export function TorusRow({
               if (column?.id == "Actions") {
                 return (
                   <Cell
+                    key={column?.id}
                     aria-label="Actions"
                     className={"border-b border-[#EAECF0]"}
-                    children={<TableCellActions id={otherProps?.index} />}
-                  />
+                  >
+                    <TableCellActions id={otherProps?.index} />
+                  </Cell>
                 );
               } else
                 return (
                   <Cell
+                    key={column?.id}
                     aria-label="table cell"
                     className={"border-b border-[#EAECF0]"}
-                    children={
-                      <div className="w-full h-full flex flex-col items-center justify-center py-[1rem] text-xs font-normal ">
-                        <RenderTableChildren
-                          children={otherProps?.item?.[column?.id]}
-                        />
-                      </div>
-                    }
-                  />
+                  >
+                    <div className="w-full h-full flex flex-col items-center justify-center py-[1rem] text-xs font-normal ">
+                      <RenderTableChildren>
+                        {otherProps?.item?.[column?.id]}
+                      </RenderTableChildren>
+                    </div>
+                  </Cell>
                 );
             })}
           </>
@@ -273,7 +276,7 @@ export function TorusCheckbox({ children, index, ...props }: any) {
             }}
           >
             <svg className="h-5 w-5" viewBox="0 0 18 18" aria-hidden="true">
-              {isIndeterminate ? <TickSign /> : <UnTickSign />}
+              {isIndeterminate ? <Checked /> : <UnChecked />}
             </svg>
           </div>
           {children}
@@ -314,7 +317,7 @@ function TorusColumnCheckbox({ children, ...props }: any) {
             }}
           >
             <svg className="h-5 w-5" viewBox="0 0 18 18" aria-hidden="true">
-              {isIndeterminate ? <TickSign /> : <UnTickSign />}
+              {isIndeterminate ? <Checked /> : <UnChecked />}
             </svg>
           </div>
           {children}
@@ -324,7 +327,7 @@ function TorusColumnCheckbox({ children, ...props }: any) {
   );
 }
 
-const Pagination = ({ currentPage, totalPages, setCurrentPage }: any) => {
+export const Pagination = ({ currentPage, totalPages, setCurrentPage }: any) => {
   const getPageNumbers = () => {
     const pageNumbers = [];
     const maxPagesToShow = 4;
@@ -358,18 +361,18 @@ const Pagination = ({ currentPage, totalPages, setCurrentPage }: any) => {
   return (
     <div className="w-full flex items-center justify-center gap-4 ">
       <Button
-        className="px-2 py-1 border rounded shadow flex items-center text-xs text-[#344054] gap-2 focus:outline-none dark:text-[#FFFFFF]"
+        className="px-[0.58vw] py-[0.29vw]  border rounded shadow flex items-center text-[0.72vw] text-[#344054] gap-2 focus:outline-none dark:text-[#FFFFFF]"
         onPress={() => handlePageChange(currentPage - 1)}
         isDisabled={currentPage === 1}
       >
-        <BiLeftArrowAlt size={20} /> Previous
+        <BiLeftArrowAlt size={12} /> Previous
       </Button>
       <div className="flex gap-2">
         {getPageNumbers().map((page) => (
           <Button
             key={page}
-            className={`pagination-button text-xs focus:outline-none dark:focus:bg-[#3063FF]/35 dark:text-[#FFFFFF] ${page === currentPage
-              ? "text-[#0736C4] bg-[#E3EAFF] px-2 py-1 rounded"
+            className={`pagination-button text-[0.72vw] focus:outline-none dark:focus:bg-[#3063FF]/35 dark:text-[#FFFFFF] ${page === currentPage
+              ? "text-[#0736C4] bg-[#E3EAFF] px-[0.58vw] py-[0.29vw]  rounded"
               : "text-[#667085]"
               }`}
             onPress={() => handlePageChange(page)}
@@ -383,8 +386,8 @@ const Pagination = ({ currentPage, totalPages, setCurrentPage }: any) => {
       </div>
       {totalPages > 4 && currentPage + 1 < totalPages && (
         <Button
-          className={`pagination-button text-xs focus:outline-none dark:text-[#FFFFFF] ${totalPages === currentPage
-            ? "text-[#0736C4] bg-[#E3EAFF] px-2 py-1 rounded"
+          className={`pagination-button text-[0.72vw] focus:outline-none dark:text-[#FFFFFF] ${totalPages === currentPage
+            ? "text-[#0736C4] bg-[#E3EAFF] px-[0.58vw] py-[0.29vw]  rounded"
             : "text-[#667085]"
             }`}
           onPress={() => handlePageChange(totalPages)}
@@ -393,11 +396,11 @@ const Pagination = ({ currentPage, totalPages, setCurrentPage }: any) => {
         </Button>
       )}
       <Button
-        className="px-2 py-1 border rounded shadow flex items-center text-xs text-[#344054] gap-2 focus:outline-none aria-pressed:hidden dark:text-[#FFFFFF]"
+        className="px-[0.58vw] py-[0.29vw]  border rounded shadow flex items-center text-[0.72vw] text-[#344054] gap-2 focus:outline-none aria-pressed:hidden dark:text-[#FFFFFF]"
         onPress={() => handlePageChange(currentPage + 1)}
         isDisabled={currentPage === totalPages}
       >
-        Next <BiRightArrowAlt size={20} />
+        Next <BiRightArrowAlt size={12} />
       </Button>
     </div>
   );
@@ -795,7 +798,8 @@ export function TorusTable({
               </div>
             </div> */}
           <div
-            className={`w-full  ${totalPages > 1 ? "h-[70%]" : "h-[75%]"} flex flex-col justify-between items-center`}
+            className={`w-full  ${totalPages > 1 ? "h-[73%]" : "h-[75%]"
+              } flex flex-col justify-between items-center`}
           >
             {/* <div className="w-[95%] flex items-center justify-center h-[8%]">
                 <div className="w-[60%] flex  h-full bg-transparent rounded-md ">
@@ -882,7 +886,9 @@ export function TorusTable({
                   </div>
                 </div>
               </div> */}
-            <div className={`w-full h-full overflow-y-scroll mt-2 border-b-1 border-transparent `}>
+            <div
+              className={`w-full h-full overflow-y-scroll mt-2 border-b-1 border-transparent `}
+            >
               <Table
                 aria-label="table"
                 selectedKeys={selectedKeys}
@@ -954,16 +960,15 @@ export function TorusTable({
               </Table>
             </div>
           </div>
-          {totalPages > 1 ? (
-            <div className="w-full h-[7%] flex items-center">
-              <Pagination
-                currentPage={page}
-                setCurrentPage={setPage}
-                totalPages={totalPages}
-              />
-            </div>
-          ) :
-            null}
+          {/* {totalPages > 1 ? ( */}
+          <div className="w-full h-[7%] flex items-center">
+            <Pagination
+              currentPage={page}
+              setCurrentPage={setPage}
+              totalPages={totalPages}
+            />
+          </div>
+          {/* ) : null} */}
 
           {/* <div className="flex flex-col items-center justify-center pl-2 w-[100%] h-[5%]">
               <div className="w-[95%] flex justify-between "> */}
@@ -1048,7 +1053,8 @@ export const TableCellActions = ({ id }: any) => {
                 " flex  border border-gray-300 dark: border-[#212121] rounded-lg flex-col bg-white",
             }}
             message={"Delete"}
-            children={({ close }: any) => (
+          >
+            {({ close }: any) => (
               <>
                 <div className="p-4">
                   <Heading
@@ -1065,7 +1071,7 @@ export const TableCellActions = ({ id }: any) => {
                 </div>
               </>
             )}
-          />
+          </TorusDialog>
         </div>
 
         <div className="w-[25%] h-[100%] flex justify-start items-center">
@@ -1080,12 +1086,14 @@ export const TableCellActions = ({ id }: any) => {
               />
             }
             classNames={{
-              dialogClassName: " flex  border-2 dark: border-[#212121]  flex-col bg-white",
+              dialogClassName:
+                " flex  border-2 dark: border-[#212121]  flex-col bg-white",
             }}
             title={"Edit"}
             message={"Edit"}
-            children={({ close }: any) => <EditAction id={id} close={close} />}
-          />
+          >
+            {({ close }: any) => <EditAction id={id} close={close} />}
+          </TorusDialog>
         </div>
       </div>
     </div>
@@ -1098,8 +1106,8 @@ export const RenderTableChildren = ({ children }: any) => (
         {Array.isArray(children) ? (
           <div className=" flex flex-col gap-1">
             {children.map((item, index) => (
-              <li className="text-sm font-medium">
-                <RenderTableChildren key={index} children={item} />
+              <li className="text-sm font-medium" key={index}>
+                <RenderTableChildren key={index}>{item}</RenderTableChildren>
               </li>
             ))}
           </div>
@@ -1108,7 +1116,9 @@ export const RenderTableChildren = ({ children }: any) => (
             {Object.keys(children).map((key) => (
               <div key={key} className=" flex gap-2 items-center justify-start">
                 <h1>{key}:</h1>
-                <RenderTableChildren key={key} children={children[key]} />
+                <RenderTableChildren key={key}>
+                  {children[key]}
+                </RenderTableChildren>
               </div>
             ))}
           </div>

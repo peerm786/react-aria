@@ -18,8 +18,8 @@ import { toast } from "react-toastify";
 import DropDown from "./components/multiDropdownnew";
 import {
   ColumnIcon,
-  HistoryIcon,
-  PushandPullIcon,
+  LogHubIcon,
+  AssemblerIcon,
   SearchIcon,
   FilterIcon
 } from "./constants/svgApplications";
@@ -34,7 +34,7 @@ import TorusToast from "./components/torusComponents/torusToast";
 import { useSelector } from "react-redux";
 import { RootState } from "../lib/Store/store";
 
-const page = () => {
+const Page = () => {
   const [selectedAssemblerButton, setSelectedAssemblerButton] = useState(true);
   const [selectedLogsButton, setSelectedLogsButton] = useState(false);
   const [selectedTenant, setSelectedTenant] = useState<string>("");
@@ -107,7 +107,7 @@ const page = () => {
 
   const fetchTenants = async () => {
     try {
-      const res = await AxiosService.get("/tp/getClientTenant?type=c");
+      const res = await AxiosService.get("/tp/getClientTenant");
       if (res.status == 200) {
         setTenantList(res.data as string[]);
       }
@@ -316,36 +316,36 @@ const page = () => {
   }
 
   return (
-    <div className="flex flex-col w-full h-screen">
+    <div className="flex flex-col w-full h-screen bg-[#F4F5FA]">
       <BuilderTopNav
         showNodeData={showNodeData}
         setShowNodeData={setShowNodeData}
       />
-      <div className="flex justify-between bg-[#F4F5FA] w-full h-[92%] dark:bg-[#0F0F0F]">
+      <div className="flex justify-between w-full h-[94%] dark:bg-[#0F0F0F]">
         <BuilderSideNav />
         {showNodeData ? (
-          <div className="flex flex-col w-[94%] h-[95%] mt-5 mr-3 rounded-md">
+          <div className="flex flex-col w-[94%] h-[95%] mt-[1.46vw] mr-[0.87vw] rounded-md">
             <Artifactdetails nodeData={showNodeData} />
           </div>
         ) : (
-          <div className="flex flex-col w-[94%] h-[95%] border border-black/15 dark:border-black/15 bg-white mt-5 overflow-y-hidden dark:bg-[#161616] rounded-md mr-3 scrollbar-hide">
-            <div className="flex w-full items-center justify-between">
+          <div className="flex flex-col w-[94%] h-[89.07vh] border border-black/15 dark:border-black/15 bg-white mt-[1.46vw] overflow-y-hidden dark:bg-[#161616] rounded-md mr-[0.87vw] scrollbar-hide">
+            <div className="flex w-full h-[6.66vh] items-center justify-between">
               <div className="flex gap-5 pt-2 pl-4">
                 <Button
-                  className={`${selectedAssemblerButton ? "font-semibold" : ""
-                    } flex text-sm items-center gap-3 rounded-lg border-none outline-none dark:text-white`}
+                  className={`${selectedAssemblerButton ? "text-[#1A2024] dark:text-white" : "text-[#1A2024]/35 dark:text-[white]/35"
+                    } flex text-[0.93vw] leading-[2.22vh] font-semibold items-center gap-3 rounded-lg border-none outline-none`}
                   onPress={handleBuildButtonSelect}
                 >
-                  <PushandPullIcon fill={isDarkMode ? "white" : "black"} />
+                  <AssemblerIcon fill={!selectedAssemblerButton ? "#A6A6A6" : isDarkMode ? "white" : "black"} />
                   Assembler
                 </Button>
                 <Button
-                  className={`${selectedLogsButton ? "font-semibold" : ""
-                    } flex text-sm items-center gap-3 rounded-lg border-none outline-none dark:text-white`}
+                  className={`${selectedLogsButton ? "text-[#1A2024] dark:text-white" : "text-[#1A2024]/35 dark:text-[white]/35"
+                    } flex text-[0.93vw] leading-[2.22vh] font-semibold items-center gap-3 rounded-lg border-none outline-none`}
                   onPress={handleHistoryButtonSelect}
                 >
                   {" "}
-                  <HistoryIcon fill={isDarkMode ? "white" : "black"} />
+                  <LogHubIcon fill={!selectedLogsButton ? "#A6A6A6" : isDarkMode ? "white" : "black"} />
                   Logs Hub
                 </Button>
               </div>
@@ -354,20 +354,20 @@ const page = () => {
                   <Button
                     onPress={handleUpdateBuild}
                     isDisabled={!selectedVersion}
-                    className={`text-[12px] rounded-md border-none text-[#4CAF50] disabled:cursor-not-allowed bg-[#4CAF50]/15 px-5 py-2 outline-none`}
+                    className={`text-[0.83vw] leading-[2.22vh] rounded-md border-none text-[#4CAF50] disabled:cursor-not-allowed bg-[#4CAF50]/15 px-5 py-2 outline-none`}
                   >
                     Update
                   </Button>
                   <Button
                     onPress={handleSaveBuild}
                     isDisabled={!selectApp}
-                    className={`text-[12px] rounded-md border-none text-[#0736C4] disabled:cursor-not-allowed bg-[#0736C4]/15 px-5 py-2 outline-none`}
+                    className={`text-[0.83vw] leading-[2.22vh] rounded-md border-none text-[#0736C4] disabled:cursor-not-allowed bg-[#0736C4]/15 px-5 py-2 outline-none`}
                   >
                     Save
                   </Button>
                   <Button
                     className={
-                      "text-[12px] rounded-md border-none text-white disabled:cursor-not-allowed bg-[#0736C4] px-5 py-2 outline-none"
+                      "text-[0.83vw] leading-[2.22vh] rounded-md border-none text-white disabled:cursor-not-allowed bg-[#0736C4] px-5 py-2 outline-none"
                     }
                   >
                     Build
@@ -376,27 +376,27 @@ const page = () => {
               )}
               {selectedLogsButton && (
                 <div className="flex gap-2 items-center justify-between w-[70%]">
-                  <div className="flex w-full gap-2 items-center pt-2">
-                    <div className="relative w-[60%]">
-                      <span className="absolute inset-y-0 left-0 flex items-center p-2 h-7 w-7 ">
-                        <SearchIcon fill={isDarkMode ? "white" : "black"} />
+                  <div className="flex w-full gap-[0.58vw] items-center pt-[0.58vw">
+                    <div className="relative w-[60%] h-[4vh] ">
+                      <span className="absolute inset-y-0 left-0 flex items-center p-[0.58vw] h-[2.18vw] w-[2.18vw] ">
+                        <SearchIcon fill={isDarkMode ? "white" : "black"} height="0.83vw" width="0.83vw" />
                       </span>
                       <Input
                         value={searchValue}
                         onChange={(e) => setSearchValue(e.target.value)}
                         placeholder="Search"
-                        className={`w-full p-1 focus:outline-none focus:border-blue-400 dark:focus:border-blue-400 border pl-6 text-sm font-medium rounded-md dark:border-[#212121] dark:text-white`}
+                        className={`w-full p-[0.29vw] text-[0.72vw] h-[4vh] focus:outline-none focus:border-blue-400 dark:focus:border-blue-400 border pl-[1.76vw] font-medium rounded-md dark:border-[#212121] dark:text-white`}
                       />
                     </div>
                     <DropDown
                       classNames={{
-                        popover: "w-[180px]",
+                        popover: "w-[10vw] h-[25vh] overflow-y-auto",
                         triggerButton:
-                          "w-[100px] h-[30px] border border-black/15 rounded-lg bg-[#F4F5FA] dark:border-[#212121] dark:bg-[#0F0F0F] dark:text-[#FFFFFF]",
+                          "w-[5.5vw] h-[4vh] border border-black/15 rounded-lg bg-[#F4F5FA] dark:border-[#212121] dark:bg-[#0F0F0F] dark:text-[#FFFFFF]",
                       }}
                       triggerButton={
-                        <div className="flex text-xs font-medium items-center gap-2 dark:bg-[#0F0F0F] dark:text-[#FFFFFF]">
-                          <ColumnIcon fill={isDarkMode ? "white" : "black"} />{" "}
+                        <div className="flex text-[0.72vw] font-medium items-center gap-[0.29vw] dark:bg-[#0F0F0F] dark:text-[#FFFFFF]">
+                          <ColumnIcon fill={isDarkMode ? "white" : "black"} height="0.83vw" width="0.83vw" />{" "}
                           Columns
                         </div>
                       }
@@ -412,12 +412,12 @@ const page = () => {
                     />
                     <DropDown
                       classNames={{
-                        popover: "w-[180px]",
+                        popover: "w-[10vw] h-[25vh] overflow-y-auto",
                         triggerButton:
-                          "w-[80px] h-[30px] border border-black/15 rounded-lg dark:border-[#212121] bg-[#F4F5FA] dark:bg-[#0F0F0F] dark:text-[#FFFFFF]",
+                          "w-[4.2vw] h-[4vh] border border-black/15 rounded-lg dark:border-[#212121] bg-[#F4F5FA] dark:bg-[#0F0F0F] dark:text-[#FFFFFF]",
                       }}
                       triggerButton={
-                        <div className="flex text-xs font-medium items-center gap-2 dark:bg-[#0F0F0F] dark:text-[#FFFFFF] ">
+                        <div className="flex text-[0.72vw] font-medium items-center gap-[0.29vw] dark:bg-[#0F0F0F] dark:text-[#FFFFFF] ">
                           <FilterIcon fill={isDarkMode ? "white" : "black"} />{" "}
                           Filter
                         </div>
@@ -435,14 +435,14 @@ const page = () => {
                   </div>
                   <div>
                     <Tabs
-                      className={"pt-2 pr-2"}
+                      className={"pt-[0.58vw] pr-[0.58vw]"}
                       selectedKey={logsTabList}
                       onSelectionChange={setLogTabList}
                     >
-                      <TabList className="flex w-full p-1 gap-2 bg-[#F4F5FA] items-center text-nowrap rounded-md dark:bg-[#0F0F0F] dark:text-[#FFFFFF]">
+                      <TabList className="flex w-full p-[0.29vw] gap-[0.58vw] bg-[#F4F5FA] items-center text-nowrap rounded-md dark:bg-[#0F0F0F] dark:text-[#FFFFFF]">
                         <Tab
                           id="log"
-                          className={`p-2 outline-none text-xs rounded-md font-semibold cursor-pointer dark:bg-[#0F0F0F] dark:text-[#FFFFFF] ${logsTabList === "log"
+                          className={`p-[0.58vw] outline-none text-[0.7vw] rounded-md font-semibold cursor-pointer dark:bg-[#0F0F0F] dark:text-[#FFFFFF] ${logsTabList === "log"
                             ? "bg-white dark:bg-[#161616]"
                             : ""
                             }`}
@@ -451,7 +451,7 @@ const page = () => {
                         </Tab>
                         <Tab
                           id="exception"
-                          className={`p-2 outline-none text-xs rounded-md font-semibold cursor-pointer dark:bg-[#0F0F0F] dark:text-[#FFFFFF] ${logsTabList === "exception"
+                          className={`p-[0.58vw] outline-none text-[0.7vw] rounded-md font-semibold cursor-pointer dark:bg-[#0F0F0F] dark:text-[#FFFFFF] ${logsTabList === "exception"
                             ? "bg-white dark:bg-[#161616]"
                             : ""
                             }`}
@@ -472,74 +472,70 @@ const page = () => {
                 <div className="flex w-full justify-between items-center">
                   <div className="flex outline-none gap-5 pl-4">
                     <DropDown
-                      isDarkMode={isDarkMode}
                       triggerButton="Tenant"
                       selectedKeys={selectedTenant}
                       setSelectedKeys={handleTenantselect}
                       items={tenantList}
                       classNames={{
-                        triggerButton: `min-w-40  pressed:animate-torusButtonActive rounded-lg text-sm font-medium mt-2 bg-[#F4F5FA] dark:bg-[#0F0F0F] dark:text-white`,
+                        triggerButton: `min-w-40  pressed:animate-torusButtonActive rounded-lg text-[0.83vw] leading-[2.22vh] mt-2 bg-[#F4F5FA] dark:bg-[#0F0F0F] dark:text-white`,
                         popover: "w-40",
                         listbox: "overflow-y-auto",
-                        listboxItem: "flex text-sm justify-between",
+                        listboxItem: "flex text-[0.83vw] leading-[2.22vh] justify-between",
                       }}
                     />
 
                     <DropDown
-                      isDarkMode={isDarkMode}
                       triggerButton="AppGroup"
                       selectedKeys={selectAppGroup}
                       setSelectedKeys={handleAppGroupselect}
                       items={appGrpList}
                       classNames={{
                         triggerButton: `${selectedTenant
-                          ? "min-w-40 pressed:animate-torusButtonActive rounded-lg text-sm font-medium mt-2 bg-[#F4F5FA] dark:bg-[#0F0F0F] dark:text-white"
-                          : "backdrop-blur-3xl min-w-40 rounded-lg text-sm mt-2 bg-[#F4F5FA] dark:bg-[#0F0F0F] dark:text-white"
+                          ? "min-w-40 pressed:animate-torusButtonActive rounded-lg text-[0.83vw] leading-[2.22vh] mt-2 bg-[#F4F5FA] dark:bg-[#0F0F0F] dark:text-white"
+                          : "backdrop-blur-3xl min-w-40 rounded-lg text-[0.83vw] mt-2 bg-[#F4F5FA] dark:bg-[#0F0F0F] dark:text-white"
                           }`,
                         popover: "w-40",
                         listbox: "overflow-y-auto",
-                        listboxItem: "flex text-sm justify-between",
+                        listboxItem: "flex text-[0.83vw] leading-[2.22vh] justify-between",
                       }}
                     />
 
                     <DropDown
-                      isDarkMode={isDarkMode}
                       triggerButton="App"
                       selectedKeys={selectApp}
                       setSelectedKeys={handleAppselect}
                       items={appList}
                       classNames={{
                         triggerButton: `${selectAppGroup
-                          ? "min-w-40 pressed:animate-torusButtonActive rounded-lg text-sm font-medium mt-2 bg-[#F4F5FA] dark:bg-[#0F0F0F] dark:text-white"
-                          : "backdrop-blur-3xl min-w-40 rounded-lg text-sm mt-2 bg-[#F4F5FA] dark:bg-[#0F0F0F] dark:text-white"
+                          ? "min-w-40 pressed:animate-torusButtonActive rounded-lg text-[0.83vw] leading-[2.22vh] mt-2 bg-[#F4F5FA] dark:bg-[#0F0F0F] dark:text-white"
+                          : "backdrop-blur-3xl min-w-40 rounded-lg text-[0.83vw] mt-2 bg-[#F4F5FA] dark:bg-[#0F0F0F] dark:text-white"
                           }`,
                         popover: "w-40",
                         listbox: "overflow-y-auto",
-                        listboxItem: "flex text-sm justify-between",
+                        listboxItem: "flex text-[0.83vw] leading-[2.22vh] justify-between",
                       }}
                     />
 
                     <DropDown
-                      isDarkMode={isDarkMode}
                       triggerButton="version"
                       selectedKeys={selectedVersion}
                       setSelectedKeys={handleVersionselect}
                       items={versionList}
                       classNames={{
                         triggerButton: `${selectApp
-                          ? "min-w-20 pressed:animate-torusButtonActive rounded-lg text-sm font-medium mt-2 bg-[#F4F5FA] dark:bg-[#0F0F0F] dark:text-white"
-                          : "backdrop-blur-3xl min-w-20 rounded-lg text-sm mt-2 bg-[#F4F5FA] dark:bg-[#0F0F0F] dark:text-white"
+                          ? "min-w-20 pressed:animate-torusButtonActive rounded-lg text-[0.83vw] leading-[2.22vh] mt-2 bg-[#F4F5FA] dark:bg-[#0F0F0F] dark:text-white"
+                          : "backdrop-blur-3xl min-w-20 rounded-lg text-[0.83vw] mt-2 bg-[#F4F5FA] dark:bg-[#0F0F0F] dark:text-white"
                           }`,
-                        popover: "w-40",
+                        popover: "w-20",
                         listbox: "overflow-y-auto",
-                        listboxItem: "flex text-sm justify-between",
+                        listboxItem: "flex text-[0.83vw] leading-[2.22vh] justify-between",
                       }}
                     />
                   </div>
                   <div className="flex gap-2 justify-end mr-3 mt-2">
                     <Button
                       className={
-                        "bg-[#FFF6F6] dark:bg-[#EF4444]/15 text-sm font-semibold outline-none rounded-md text-[#EF4444] px-5 py-1"
+                        "bg-[#FFF6F6] dark:bg-[#EF4444]/15 text-[0.72vw] leading-[1.85vh] font-medium outline-none rounded-md text-[#EF4444] px-6 py-2.5"
                       }
                       onPress={() => {
                         document
@@ -552,7 +548,7 @@ const page = () => {
                     <DialogTrigger>
                       <Button
                         className={
-                          "bg-[#F1F1F1] dark:bg-[#0F0F0F] dark:text-white text-sm font-medium outline-none rounded-md text-black px-3 py-1"
+                          "bg-[#F1F1F1] dark:bg-[#0F0F0F] dark:text-white text-[0.72vw] leading-[1.85vh] font-medium outline-none rounded-md text-black px-4 py-2.5"
                         }
                       >
                         Clear All
@@ -561,11 +557,11 @@ const page = () => {
                         <Dialog className="border bg-white dark:bg-[#161616] dark:text-white dark:border-[#212121] focus:outline-none rounded-lg">
                           {({ close }) => (
                             <div className="p-4 rounded-2xl flex flex-col gap-3">
-                              <div>
+                              <div className="text-[0.72vw] leading-[1.85vh] font-medium p-1">
                                 Are you sure you want to clear all Menu Items?
                               </div>
                               <Button
-                                className={`outline-none bg-red-500 px-2 py-1 self-end rounded text-white`}
+                                className={`outline-none bg-red-500 px-2 py-1 text-[0.72vw] leading-[1.85vh] font-medium self-end rounded text-white`}
                                 onPress={() => {
                                   setMenuItemData([]);
                                   close();
@@ -628,4 +624,4 @@ const page = () => {
   );
 };
 
-export default page;
+export default Page;
